@@ -1,5 +1,10 @@
-# Object file
-*.o
-
-# Ada Library Information
-*.ali
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.spec
+ffmpeg.exe
+ffmpeg/
+queue.json
+*.log

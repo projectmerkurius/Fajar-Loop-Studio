@@ -1,0 +1,26 @@
+name: Build Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools
+        run: python -m pip install pyinstaller
+      - name: Test
+        run: python -m unittest discover -s tests
+      - name: Build EXE
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --icon logo.ico --add-data "logo.png;." --name FajarLoopStudio main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FajarLoopStudio-Windows-EXE
+          path: dist/FajarLoopStudio.exe
+          if-no-files-found: error

@@ -1,0 +1,3 @@
+# Tkinter is included with standard Python for Windows.
+# No third-party Python dependencies for running the application.
+# For building an EXE: pip install pyinstaller
